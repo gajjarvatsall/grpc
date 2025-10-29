@@ -1,0 +1,9 @@
+{
+  "name": "grpc-microservices",
+  "version": "1.0.0",
+  "description": "Simple gRPC microservices example with Node.js",
+  "scripts": {
+    "user-service": "node user-service/server.js",
+    "order-service": "node order-service/client.js"
+  }
+}

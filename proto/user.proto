@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package user;
+
+// User service definition
+service UserService {
+  // Get user information by ID
+  rpc GetUser (UserRequest) returns (UserResponse);
+  
+  // Get all users
+  rpc GetAllUsers (Empty) returns (UserListResponse);
+}
+
+// Request message for getting a user
+message UserRequest {
+  int32 id = 1;
+}
+
+// Response message with user details
+message UserResponse {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+  string role = 4;
+}
+
+// Empty message for requests with no parameters
+message Empty {}
+
+// Response with list of users
+message UserListResponse {
+  repeated UserResponse users = 1;
+}
